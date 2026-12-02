@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="蘋果爸的 AutoCAD AI 能幫你做線上課程：6 個實作範本＋3 個附錄，涵蓋 Gemini 技能訓練、圖片與手稿轉 DWG、圖塊整理及互動 3D 網頁。">
+  <title>AutoCAD AI 能幫你做｜線上課程</title>
+  <style>
+    :root { --blue:#075dc9; --deep:#073975; --ink:#142c44; --muted:#526578; --line:#dce5ee; --pale:#edf5ff; --yellow:#ffdc43; }
+    * { box-sizing:border-box; letter-spacing:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:28px; }
+    body { margin:0; background:#f5f7fa; color:var(--ink); font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; font-size:18px; line-height:1.75; }
+    a { color:var(--blue); text-underline-offset:4px; }
+    a:hover { color:var(--deep); }
+    a:focus-visible,button:focus-visible { outline:3px solid #e09300; outline-offset:5px; }
+    button { font:inherit; cursor:pointer; }
+    img { max-width:100%; height:auto; }
+    .wrap { width:min(1120px,100% - 48px); margin-inline:auto; }
+    main.wrap { padding-block:24px 16px; }
+    .intro { padding:26px 0 30px; border-bottom:1px solid var(--line); }
+    .kicker { margin:0 0 6px; color:var(--blue); font-size:17px; font-weight:800; }
+    h1 { margin:0; font-size:42px; line-height:1.3; overflow-wrap:anywhere; }
+    .intro .lead { max-width:900px; margin:18px 0 0; font-size:20px; }
+    .facts { display:flex; flex-wrap:wrap; gap:10px 28px; padding:16px 0 0; font-weight:700; color:var(--deep); }
+    .facts span { display:flex; align-items:center; gap:9px; }
+    .facts i { width:9px; height:9px; display:inline-block; background:var(--blue); border-radius:50%; flex:0 0 9px; }
+    .intro-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:24px; }
+    .intro-panel { min-width:0; padding:20px 22px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+    .intro-panel h2,.ai-subscription h2 { font-size:23px; color:var(--deep); }
+    .intro-panel ul { margin:12px 0 0; padding-left:22px; }
+    .intro-panel li + li { margin-top:7px; }
+    .ai-subscription { margin-top:18px; padding:20px 22px; background:#fff4e6; border:1px solid #efbd7f; border-radius:10px; }
+    .ai-subscription p { margin:10px 0 0; }
+    .ai-prices { display:flex; flex-wrap:wrap; gap:10px 28px; margin:14px 0 0; padding:0; list-style:none; font-weight:700; }
+    .ai-subscription a { display:inline-block; max-width:100%; overflow-wrap:anywhere; }
+    @media (max-width:700px) { .intro-details {grid-template-columns:1fr;gap:14px;} .intro-panel,.ai-subscription {padding:18px;} .ai-prices {flex-direction:column;gap:6px;} }
+    .jump { display:flex; flex-wrap:wrap; gap:14px 26px; margin-top:20px; font-size:17px; }
+    section { padding-block:36px; }
+    section + section { border-top:1px solid var(--line); }
+    .section-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px 20px; margin-bottom:18px; }
+    h2 { margin:0; font-size:28px; line-height:1.4; }
+    .section-heading p { margin:0; color:var(--muted); font-size:16px; }
+    .schedule { list-style:none; padding:0; margin:0; border-top:2px solid var(--blue); }
+    .session { display:grid; grid-template-columns:minmax(160px,1.2fr) minmax(95px,.75fr) max-content minmax(145px,1fr); align-items:center; gap:12px 18px; min-height:92px; padding:20px 22px; background:white; border-bottom:1px solid var(--line); }
+    .session time { font-size:25px; font-weight:800; color:var(--deep); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .session strong { font-size:23px; font-weight:800; }
+    .session span { text-align:right; font-size:18px; color:var(--muted); }
+    .session-details { display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; padding:9px 16px; border:1px solid var(--blue); border-radius:6px; background:var(--blue); color:white; font-size:16px; font-weight:700; line-height:1.5; text-align:center; text-decoration:none; }
+    .session-details:hover { background:var(--deep); border-color:var(--deep); color:white; }
+    .notice { margin:14px 0 0; font-size:16px; color:var(--muted); }
+    .syllabus { display:grid; grid-template-columns:1fr 1fr; list-style:none; padding:0; margin:0; column-gap:38px; }
+    .lesson { display:grid; grid-template-columns:48px minmax(0,1fr); gap:14px; padding:24px 0; border-top:1px solid var(--line); }
+    .number { color:var(--blue); font-size:28px; font-weight:800; line-height:1.4; font-variant-numeric:tabular-nums; }
+    h3 { margin:0; font-size:21px; line-height:1.5; }
+    .lesson p { margin:8px 0 0; color:var(--muted); font-size:17px; }
+    .full-badge { display:inline-block; margin-left:6px; padding:2px 9px; border-radius:4px; background:#fff0ec; color:#b3311d; border:1px solid #efb4a8; font-size:15px; line-height:1.5; vertical-align:middle; white-space:nowrap; }
+    .session-details.is-full { background:#fff0ec; border-color:#cf705e; color:#a52c1a; }
+    .session-details.is-full:hover { background:#ffe1d9; border-color:#a52c1a; color:#852212; }
+    .bonus-heading { margin-top:24px; padding:14px 18px; background:#fff0df; border-left:4px solid #e88427; }
+    .bonus-heading h3 { color:#934608; }
+    .bonus-heading p { margin:3px 0 0; font-size:16px; color:var(--muted); }
+    .bonus-list { margin-top:12px; }
+    .bonus-list .number { color:#8a4caa; }
+    .tools { display:flex; flex-wrap:wrap; gap:8px 22px; padding:18px 22px; background:var(--pale); border-left:4px solid var(--blue); margin-top:18px; font-size:17px; }
+    .tools strong { color:var(--deep); }
+    .poster { margin:0 0 26px; }
+    .poster button { display:block; width:100%; border:0; padding:0; background:none; cursor:zoom-in; }
+    .poster img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:#e4effa; }
+    dialog { border:0; padding:0; margin:auto; max-width:96vw; max-height:96dvh; background:#fff; box-shadow:0 10px 50px #0005; border-radius:4px; }
+    dialog::backdrop { background:#041328e6; }
+    .dialog-content { position:relative; }
+    dialog img { display:block; max-height:92dvh; max-width:94vw; object-fit:contain; }
+    .close { position:absolute; right:12px; top:12px; width:44px; height:44px; border:1px solid #ccc; border-radius:4px; background:white; color:#172a3d; font-size:29px; line-height:1; }
+    .skip { position:absolute; left:12px; top:-100px; background:white; padding:10px 18px; z-index:3; }
+    .skip:focus { top:12px; }
+    @media (max-width:900px) {
+      .session { grid-template-columns:minmax(0,1fr) auto; gap:7px 14px; }
+      .session span { grid-column:1/-1; grid-row:2; text-align:left; }
+      .session-details { grid-column:1/-1; grid-row:3; justify-self:start; margin-top:5px; }
+    }
+    @media (max-width:700px) {
+      .wrap { width:calc(100% - 36px); }
+      main.wrap { padding-block:18px 12px; }
+      .intro { padding:18px 0 26px; }
+      h1 { font-size:33px; }
+      .intro .lead { font-size:18px; }
+      .facts { flex-direction:column; gap:6px; font-size:17px; }
+      .jump { gap:10px 20px; font-size:16px; }
+      section { padding-block:28px; }
+      h2 { font-size:25px; }
+      .session { grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; min-height:108px; padding:15px 14px; }
+      .session time { font-size:23px; }
+      .session strong { font-size:21px; white-space:nowrap; }
+      .session span { grid-column:1/-1; text-align:left; font-size:17px; }
+      .syllabus { grid-template-columns:1fr; }
+      .lesson { grid-template-columns:40px minmax(0,1fr); gap:10px; padding:20px 0; }
+      h3 { font-size:21px; }
+      .lesson p { font-size:17px; }
+      .tools { display:block; padding:14px 16px; }
+      .tools span { display:block; }
+    }
+    @media (max-width:360px) { h1 {font-size:29px;} .session time {font-size:21px;} .session strong {font-size:19px;} }
+    @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} }
+    @media print { .jump,dialog {display:none;} body{background:white;} .wrap{width:100%;} .poster{max-width:700px;margin:auto;} .lesson,.session{break-inside:avoid;} }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至課程內容</a>
+  <main id="main" class="wrap">
+    <figure id="poster" class="poster" aria-label="課程總招生海報">
+      <button id="posterPreview" type="button" aria-label="放大總招生海報" title="放大海報">
+        <img src="線上課程招生圖.png" width="1254" height="1254" alt="AutoCAD AI 能幫你做線上課程招生圖" fetchpriority="high" decoding="async">
+      </button>
+    </figure>
+    <div class="intro">
+      <p class="kicker">線上課程</p>
+      <h1>AutoCAD AI 能幫你做</h1>
+      <p class="lead">我是蘋果爸。這堂線上課程用 6 個實作範本＋3 個附錄，帶大家練習怎麼訓練 AI、處理圖面、整理圖塊，再把模型做成可以互動的 3D 網頁。從說清楚需求開始，做到能檢查、能修改。</p>
+      <div class="facts" aria-label="上課重點">
+        <span><i aria-hidden="true"></i>Windows 系統授課</span>
+        <span><i aria-hidden="true"></i>免費版 AI 也可上課（有用量限制）</span>
+      </div>
+      <div class="intro-details">
+        <div class="intro-panel" role="region" aria-labelledby="overview-title">
+          <h2 id="overview-title">上課大綱</h2>
+          <ul>
+            <li>Gemini Pro：圖片辨識與轉圖流程</li>
+            <li>ChatGPT Codex：AI 輔助寫程式</li>
+            <li>AutoCAD：載入、測試與修正</li>
+          </ul>
+        </div>
+        <div class="intro-panel" role="region" aria-labelledby="outcomes-title">
+          <h2 id="outcomes-title">你可以學到</h2>
+          <ul>
+            <li>把需求說清楚，讓 AI 幫得上忙</li>
+            <li>練習圖片轉 DWG，核對並修正圖面</li>
+            <li>做出減少重複操作的小工具</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-subscription" role="region" aria-labelledby="ai-subscription-title">
+        <h2 id="ai-subscription-title">🪄 訂閱制 AI 費用（二選一即可）</h2>
+        <p>使用免費版 AI 也可上課（須注意免費模型有用量限制）。</p>
+        <ul class="ai-prices">
+          <li>Google AI Pro：每月 NT$650</li>
+          <li>ChatGPT Plus：每月約 NT$690</li>
+        </ul>
+        <p>註：本課程使用 Codex 時，請先下載 Windows 版到電腦中安裝。</p>
+        <a href="https://openai.com/zh-Hant/codex/" target="_blank" rel="noopener noreferrer">Codex 官方網站與下載資訊 ↗</a>
+      </div>
+      <div class="jump">
+        <a href="#syllabus">查看 6＋3 實作範本與附錄 ↓</a>
+      </div>
+    </div>
+
+    <section id="syllabus" aria-labelledby="syllabus-title">
+      <div class="section-heading">
+        <h2 id="syllabus-title">AutoCAD AI 能幫你做｜線上課程大綱</h2>
+        <p>6 個實作範本＋3 個加碼贈送附錄</p>
+      </div>
+      <ol class="syllabus">
+        <li class="lesson"><span class="number" aria-hidden="true">01</span><div><h3>範本 1｜訓練 AI 技能－Gemini</h3><p>把需求、規則與範例說清楚，練習讓 AI 按照自己的工作方式協助處理。</p></div></li>
+        <li class="lesson"><span class="number" aria-hidden="true">02</span><div><h3>範本 2｜圖片轉 DWG</h3><p>從圖片整理圖面資訊，練習轉圖流程，並核對尺寸與繪製結果。</p></div></li>
+        <li class="lesson"><span class="number" aria-hidden="true">03</span><div><h3>範本 3｜手繪圖轉 DWG</h3><p>把手繪草圖的線條、尺寸和需求整理清楚，練習轉成 CAD 圖面。</p></div></li>
+        <li class="lesson"><span class="number" aria-hidden="true">04</span><div><h3>範本 4｜丈量手稿轉 DWG</h3><p>整理現場丈量筆記，檢查尺寸關係，再練習建立與修正 DWG 圖面。</p></div></li>
+        <li class="lesson"><span class="number" aria-hidden="true">05</span><div><h3>範本 5｜整理單一 DWG 圖塊</h3><p>以單一 DWG 為範例，練習盤點圖塊、釐清整理規則並檢查處理結果。</p></div></li>
+        <li class="lesson"><span class="number" aria-hidden="true">06</span><div><h3>範本 6｜建立互動 3D 網頁</h3><p>把圖面與模型資訊整理成可旋轉、縮放、切換視角的互動網頁。</p></div></li>
+      </ol>
+      <div class="bonus-heading">
+        <h3 id="bonus-title">加碼贈送・3 個附錄</h3>
+        <p>延伸練習 PDF 轉圖、牆體修補與程式介面。</p>
+      </div>
+      <ol class="syllabus bonus-list" aria-labelledby="bonus-title">
+        <li class="lesson"><span class="number" aria-hidden="true">A1</span><div><h3>附錄1｜PDF轉CAD（可編輯文字及標註）</h3><p>將 PDF 轉成 CAD，保留可編輯的文字及標註。</p></div></li>
+        <li class="lesson"><span class="number" aria-hidden="true">A2</span><div><h3>附錄2｜修補復原破碎不完整牆</h3><p>修補復原缺口，整理破碎、不完整的牆體。</p></div></li>
+        <li class="lesson"><span class="number" aria-hidden="true">A3</span><div><h3>附錄3｜優化程式加入DCL介面</h3><p>加入 DCL 操作介面，讓程式更好操作。</p></div></li>
+      </ol>
+      <div class="tools"><strong>課程工具</strong><span>Gemini Pro 網頁版</span><span>ChatGPT Codex Windows 版</span><span>AutoCAD</span></div>
+    </section>
+
+  </main>
+  <dialog id="posterDialog" aria-label="總招生海報放大預覽">
+    <div class="dialog-content">
+      <button class="close" id="closePoster" type="button" aria-label="關閉預覽" title="關閉預覽">×</button>
+      <img src="線上課程招生圖.png" width="1254" height="1254" alt="AutoCAD AI 能幫你做線上課程招生圖">
+    </div>
+  </dialog>
+  <script>
+    const posterDialog = document.getElementById('posterDialog');
+    document.getElementById('posterPreview').addEventListener('click', () => posterDialog.showModal());
+    document.getElementById('closePoster').addEventListener('click', () => posterDialog.close());
+    posterDialog.addEventListener('click', event => {
+      if (event.target === posterDialog) {
+        const box = posterDialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) posterDialog.close();
+      }
+    });
+  </script>
+</body>
+</html>
